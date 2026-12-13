@@ -1,0 +1,42 @@
+name: Night Chart Monitor
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check-and-solve:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Check if night chart is active
+        id: status
+        env:
+          GA6_EMAIL: ${{ secrets.GA6_EMAIL }}
+          GA6_QUIZ_SIGN: ${{ secrets.GA6_QUIZ_SIGN }}
+        run: python scripts/solve_night_chart.py --check-only
+
+      - name: Install Playwright (only when chart is active)
+        if: steps.status.outputs.active == 'true'
+        run: |
+          pip install playwright
+          playwright install chromium
+
+      - name: Extract chart, commit report, and submit
+        if: steps.status.outputs.active == 'true'
+        env:
+          GA6_EMAIL: ${{ secrets.GA6_EMAIL }}
+          GA6_QUIZ_SIGN: ${{ secrets.GA6_QUIZ_SIGN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/solve_night_chart.py
