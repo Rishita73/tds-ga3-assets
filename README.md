@@ -1,4 +1,6 @@
-# TDS GA3 Submission Assets
+# Night Chart Report (`f09a85c090c1f5e8654b2066`)
 
-- lisa_edelstein_face.glb: Calibrated 3D GLB face model for Question 6
-- morph.mp4: Video morphing animation for Question 7
+Extracted exact daily whole-dollar revenue values (`D01`–`D12`) from the GA6 interactive Revenue Observatory chart.
+
+- `report.json`: Assignment ID and `D01`–`D12` integer USD values.
+- `extract.txt`: Reproducible extraction steps and automation summary.

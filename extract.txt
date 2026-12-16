@@ -1,0 +1,9 @@
+Extraction Method for GA6 Question 2 ("The chart without a CSV")
+Assignment ID: f09a85c090c1f5e8654b2066
+
+1. Poll the GA6 night-chart-status endpoint until `active: true` (via GitHub Actions + cron-job.org every 5 minutes).
+2. Open the interactive Revenue Observatory chart page in a browser.
+3. Read the Assignment ID (`f09a85c090c1f5e8654b2066`) from the page header.
+4. Click each date button (`D01` through `D12`) to trigger `#tooltip[role="status"]`, which renders the exact whole-dollar USD value as an inline digit image (`<img alt="Exact revenue shown in digits">`).
+5. Read the exact integer dollar value for each date `D01`..`D12` and write `report.json` with keys `assignment` and `values`.
+6. Commit `report.json`, `README.md`, and `extract.txt` together and submit the GitHub commit permalink (`blob/<COMMIT>/report.json`).
