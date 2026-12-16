@@ -1,0 +1,47 @@
+name: TDS Project 2 Agent
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tds-p2-agent
+  cancel-in-progress: false
+
+jobs:
+  poll-and-solve:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r tds_p2_agent/requirements.txt
+
+      - name: Run TDS P2 Agent (once)
+        env:
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
+          TG_SESSION_STRING: ${{ secrets.TG_SESSION_STRING }}
+          TDS_BOT_USERNAME: ${{ secrets.TDS_BOT_USERNAME }}
+          AUTO_OPEN_NEW_GAMES: "true"
+        run: python -m tds_p2_agent.agent --once
+
+      - name: Persist updated agent state
+        run: |
+          if ! git diff --quiet tds_p2_agent/state.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add tds_p2_agent/state.json
+            git commit -m "Update tds_p2_agent state"
+            git push
+          fi
