@@ -206,7 +206,8 @@ def main() -> int:
 
     if "--check-only" in sys.argv:
         gh_out = os.environ.get("GITHUB_OUTPUT")
-        active_str = "true" if status.get("active") else "false"
+        should_run = bool(status.get("active")) and float(status.get("score", 0)) < 1.0
+        active_str = "true" if should_run else "false"
         if gh_out:
             with open(gh_out, "a", encoding="utf-8") as f:
                 f.write(f"active={active_str}\n")

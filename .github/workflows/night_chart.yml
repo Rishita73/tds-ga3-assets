@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: night-chart-monitor
+  cancel-in-progress: false
+
 jobs:
   check-and-solve:
     runs-on: ubuntu-latest
